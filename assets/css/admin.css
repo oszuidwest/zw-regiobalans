@@ -1,0 +1,84 @@
+/**
+ * Admin Page Styles - Minimal Custom CSS
+ * Uses WordPress native components (.postbox, .widefat, etc.)
+ *
+ * @package ZW\Regiobalans
+ */
+
+/* At a Glance widget customization */
+.zw-period-info {
+	margin: 15px 12px 0;
+	padding-top: 12px;
+	border-top: 1px solid #dcdcde;
+	color: #646970;
+	font-size: 13px;
+}
+
+/* Region List - WordPress native list styling */
+.zw-region-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zw-region-list li {
+	padding: 10px 12px;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.zw-region-list li:last-child {
+	border-bottom: none;
+}
+
+.zw-region-name {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 5px;
+	color: #1d2327;
+}
+
+.zw-region-count {
+	display: block;
+	font-size: 13px;
+	color: #646970;
+	margin-bottom: 8px;
+}
+
+/* Progress Bar - WordPress doesn't have a native progress bar component */
+.zw-progress-bar {
+	height: 8px;
+	background: #dcdcde;
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.zw-progress-fill {
+	height: 100%;
+	background: linear-gradient(90deg, #2271b1, #135e96);
+	transition: width 0.3s ease;
+	border-radius: 4px;
+}
+
+/* Dashboard Widget - Activity Block Styling */
+#regiobalans-widget .activity-block {
+	padding: 12px;
+}
+
+#regiobalans-widget h3 {
+	margin-top: 0;
+	margin-bottom: 10px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+#regiobalans-widget .zw-region-list {
+	margin-top: 10px;
+}
+
+#regiobalans-widget .zw-region-list li {
+	padding: 8px 0;
+}
+
+#regiobalans-widget .zw-region-count {
+	font-size: 12px;
+}

@@ -1,0 +1,7 @@
+{
+    "core": "WordPress/WordPress#7.1.5",
+    "phpVersion": "8.4",
+    "port": 8893,
+    "testsEnvironment": false,
+    "plugins": ["."]
+}

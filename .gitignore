@@ -1,0 +1,12 @@
+/vendor/
+/node_modules/
+/*.zip
+.DS_Store
+.idea/
+.vscode/
+*.log
+.phpunit.result.cache
+.phpunit.cache/
+.phpstan-cache/
+/.wp-env.override.json
+CLAUDE.md

@@ -1,0 +1,29 @@
+{
+  "name": "zw-regiobalans",
+  "private": true,
+  "description": "Development tooling for the ZuidWest Regiobalans plugin (CSS lint, wp-env).",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "lint": "wp-scripts lint-style 'assets/css/*.css'",
+    "env:start": "wp-env start",
+    "env:stop": "wp-env stop",
+    "env:destroy": "wp-env destroy",
+    "env:composer": "wp-env run cli --env-cwd=wp-content/plugins/zw-regiobalans composer install --no-interaction --prefer-dist",
+    "test:php": "wp-env run cli --env-cwd=wp-content/plugins/zw-regiobalans vendor/bin/phpunit",
+    "pot": "wp-env run cli --env-cwd=wp-content/plugins/zw-regiobalans wp i18n make-pot . languages/zw-regiobalans.pot --include=src,zw-regiobalans.php"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^37.2.0",
+    "@wordpress/env": "^12.1.0"
+  },
+  "overrides": {
+    "katex": "^0.18.2",
+    "markdownlint-cli": "^0.50.1",
+    "serialize-javascript": "^7.1.4",
+    "isomorphic-git": "^1.38.6",
+    "qs": "^6.16.1",
+    "rimraf": {
+      "glob": "^14.0.2"
+    }
+  }
+}

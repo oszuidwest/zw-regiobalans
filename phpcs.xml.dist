@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<ruleset name="zw-regiobalans">
+    <description>WordPress Coding Standards for ZuidWest Regiobalans.</description>
+
+    <!-- Files to scan -->
+    <file>zw-regiobalans.php</file>
+    <file>src</file>
+    <file>tests</file>
+
+    <!-- Tooling -->
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+
+    <ini name="error_reporting" value="E_ALL &amp; ~E_DEPRECATED"/>
+
+    <!-- Versions -->
+    <config name="testVersion" value="8.4-"/>
+    <config name="minimum_wp_version" value="7.1"/>
+
+    <!-- Per-plugin -->
+    <config name="text_domain" value="zw-regiobalans"/>
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="zw_regiobalans"/>
+                <element value="ZW_REGIOBALANS"/>
+                <element value="ZW\Regiobalans"/>
+            </property>
+        </properties>
+        <!-- The test library needs its own globals and constants. -->
+        <exclude-pattern>tests/*</exclude-pattern>
+    </rule>
+
+    <!-- Standards -->
+    <rule ref="WordPress-Extra">
+        <exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+        <!-- PSR-4 class file naming (class-*.php with hyphenated PascalCase). -->
+        <exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+    </rule>
+    <rule ref="WordPress-Docs">
+        <exclude name="Squiz.Commenting.FunctionComment.IncorrectTypeHint"/>
+        <exclude-pattern>tests/*</exclude-pattern>
+    </rule>
+    <!-- Test config reads the environment the WordPress way. -->
+    <rule ref="Universal.Operators.DisallowShortTernary">
+        <exclude-pattern>tests/bootstrap\.php</exclude-pattern>
+        <exclude-pattern>tests/wp-config\.php</exclude-pattern>
+    </rule>
+    <rule ref="PHPCompatibilityWP"/>
+
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <property name="lineLimit" value="160"/>
+            <property name="absoluteLineLimit" value="0"/>
+        </properties>
+    </rule>
+
+    <exclude-pattern>vendor/*</exclude-pattern>
+    <exclude-pattern>node_modules/*</exclude-pattern>
+</ruleset>
