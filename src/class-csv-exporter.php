@@ -25,11 +25,13 @@ class Csv_Exporter {
 	 *
 	 * Regions and subregio's without posts are left out.
 	 *
-	 * @param array<int, array{term: \WP_Term, count: int, children: array<int, array{term: \WP_Term, count: int}>}> $stats The statistics from Stats_Data::get_stats().
-	 * @param int                                                                                                    $total_posts Total number of posts for percentage calculations.
-	 * @param int                                                                                                    $year        The year being exported (used in filename).
-	 * @param int|null                                                                                               $month       Optional. The month being exported (null for full year).
-	 *                                                                                                                            Used in filename. Default null.
+	 * @param array    $stats       The statistics from Stats_Data::get_stats().
+	 * @param int      $total_posts Total number of posts for percentage calculations.
+	 * @param int      $year        The year being exported (used in filename).
+	 * @param int|null $month       Optional. The month being exported (null for full year).
+	 *                              Used in filename. Default null.
+	 *
+	 * @phpstan-param array<int, array{term: \WP_Term, count: int, children: array<int, array{term: \WP_Term, count: int}>}> $stats
 	 *
 	 * @return void
 	 */
