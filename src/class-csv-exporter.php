@@ -21,28 +21,21 @@ defined( 'ABSPATH' ) || exit;
 class Csv_Exporter {
 
 	/**
-	 * Export statistics to CSV.
+	 * Sends the statistics as a CSV download and exits. Does nothing if the output stream cannot be opened.
 	 *
-	 * Generates a CSV file containing region statistics and triggers a download.
-	 * The CSV includes a header row and data rows for each region with their
-	 * post counts and percentages.
+	 * Regions and subregio's without posts are left out.
 	 *
-	 * @since 1.0.0
-	 *
-	 * @param array<int, array{term: \WP_Term, count: int, children: array<int, array{term: \WP_Term, count: int}>}> $stats The statistics array containing region data with 'term', 'count', and optional 'children' keys.
+	 * @param array<int, array{term: \WP_Term, count: int, children: array<int, array{term: \WP_Term, count: int}>}> $stats The statistics from Stats_Data::get_stats().
 	 * @param int                                                                                                    $total_posts Total number of posts for percentage calculations.
 	 * @param int                                                                                                    $year        The year being exported (used in filename).
 	 * @param int|null                                                                                               $month       Optional. The month being exported (null for full year).
 	 *                                                                                                                            Used in filename. Default null.
 	 *
-	 * @return void This method triggers a file download and exits.
-	 *
-	 * @throws \RuntimeException If the output stream cannot be opened.
+	 * @return void
 	 */
 	public function export( array $stats, int $total_posts, int $year, ?int $month = null ): void {
 		$filename = $this->generate_filename( $year, $month );
 
-		// Set headers for CSV download.
 		header( 'Content-Type: text/csv; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
 
@@ -56,10 +49,8 @@ class Csv_Exporter {
 		// Add BOM for UTF-8 to ensure proper character encoding in Excel.
 		fprintf( $output, chr( 0xEF ) . chr( 0xBB ) . chr( 0xBF ) );
 
-		// Write header row.
 		$this->put_row( $output, [ 'Regio', 'Type', 'Aantal berichten', 'Percentage' ] );
 
-		// Write data rows.
 		foreach ( $stats as $region ) {
 			if ( $region['count'] > 0 ) {
 				$name  = $region['term']->name;

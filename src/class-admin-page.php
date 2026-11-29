@@ -125,7 +125,6 @@ class Admin_Page {
 	 * Handle CSV export request.
 	 */
 	public function handle_export(): void {
-		// Check if we're on the right page and export is requested.
 		if ( ! isset( $_GET['page'] ) || 'zw-regiobalans-stats' !== $_GET['page'] ) {
 			return;
 		}
@@ -138,9 +137,8 @@ class Admin_Page {
 			return;
 		}
 
-		// Verify nonce for security.
 		if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'zw_regiobalans_export' ) ) {
-			wp_die( esc_html__( 'Security check failed', 'zw-regiobalans' ) );
+			wp_die( esc_html__( 'De beveiligingscontrole is mislukt. Ga terug en probeer het opnieuw.', 'zw-regiobalans' ) );
 		}
 
 		try {
@@ -171,7 +169,6 @@ class Admin_Page {
 		$current_year  = $data['year'];
 		$current_month = $data['month'];
 
-		// Determine period label.
 		if ( $current_month ) {
 			$period_label = date_i18n( 'F Y', mktime( 0, 0, 0, $current_month, 1, $current_year ) );
 		} else {
@@ -310,7 +307,6 @@ class Admin_Page {
 	 * @param int                                                                                                    $total_posts Total posts.
 	 */
 	private function render_top_chart( array $stats, int $total_posts ): void {
-		// Get top 10 for chart.
 		$top_10    = array_slice( $stats, 0, 10, true );
 		$chart_max = ! empty( $top_10 ) ? reset( $top_10 )['count'] : 1;
 
@@ -398,7 +394,6 @@ class Admin_Page {
 
 								<?php if ( ! empty( $region['children'] ) ) : ?>
 									<?php
-									// Sort children by count.
 									$sorted_children = $this->stats_data->sort_children_by_count( $region['children'] );
 									?>
 									<?php foreach ( $sorted_children as $child ) : ?>

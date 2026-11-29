@@ -11,7 +11,6 @@ declare(strict_types=1);
 
 namespace ZW\Regiobalans;
 
-// Prevent direct access.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -115,10 +114,8 @@ class Dashboard_Widget {
 			return;
 		}
 
-		// Calculate total.
 		$total_posts = $this->stats_data->calculate_total( $stats );
 
-		// Get top 5 hoofdregio's.
 		$top_regions = $this->stats_data->get_top_regions( $stats, 5 );
 		$max_count   = ! empty( $top_regions ) ? reset( $top_regions )['count'] : 1;
 

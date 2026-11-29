@@ -43,7 +43,6 @@ class Stats_Data {
 	 * @throws \RuntimeException If taxonomy terms cannot be retrieved.
 	 */
 	public function get_stats( int $year, ?int $month = null ): array {
-		// Get all terms in the taxonomy.
 		$terms = get_terms(
 			[
 				'taxonomy'   => $this->taxonomy,
@@ -55,7 +54,6 @@ class Stats_Data {
 			$this->fail( sprintf( 'Failed to retrieve terms for taxonomy "%s": %s', $this->taxonomy, $terms->get_error_message() ) );
 		}
 
-		// Get all post counts in ONE query.
 		$counts = $this->get_all_term_counts( $year, $month );
 
 		// Hoofdregio's first, so every subregio finds its hoofdregio whatever the order of the terms.
@@ -85,11 +83,7 @@ class Stats_Data {
 	}
 
 	/**
-	 * Get post counts for ALL terms in ONE query (efficient batch counting).
-	 *
-	 * This method replaces the N+1 query problem of calling count_posts_for_term()
-	 * for each term individually. Instead, it uses a single SQL query to count
-	 * posts for all terms at once, significantly improving performance.
+	 * Counts the published posts per term in the period, in one query.
 	 *
 	 * @param int      $year  The year to filter by.
 	 * @param int|null $month The month to filter by (null for entire year).
@@ -99,14 +93,12 @@ class Stats_Data {
 	private function get_all_term_counts( int $year, ?int $month = null ): array {
 		global $wpdb;
 
-		// Build date conditions for WHERE clause.
 		$date_conditions = $wpdb->prepare( 'YEAR(p.post_date) = %d', $year );
 
 		if ( null !== $month ) {
 			$date_conditions .= $wpdb->prepare( ' AND MONTH(p.post_date) = %d', $month );
 		}
 
-		// Single query to count posts per term (grouped).
         // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$query = $wpdb->prepare(
 			"SELECT tt.term_id, COUNT(DISTINCT p.ID) as post_count
@@ -131,7 +123,6 @@ class Stats_Data {
 			$this->fail( sprintf( 'Failed to retrieve term counts: %s', $wpdb->last_error ) );
 		}
 
-		// Convert to term_id => count array.
 		$counts = [];
 		foreach ( $results as $row ) {
 			$counts[ (int) $row['term_id'] ] = (int) $row['post_count'];
