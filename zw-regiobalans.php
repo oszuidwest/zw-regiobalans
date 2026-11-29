@@ -3,7 +3,7 @@
  * Plugin Name: ZuidWest Regiobalans
  * Plugin URI: https://github.com/oszuidwest/zw-regiobalans
  * Description: Laat zien hoe gepubliceerde berichten verdeeld zijn over de hoofdregio's en subregio's.
- * Version: 0.0.1
+ * Version: 0.0.2
  * Requires at least: 7.1
  * Requires PHP: 8.4
  * Author: Streekomroep ZuidWest
