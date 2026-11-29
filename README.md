@@ -8,21 +8,21 @@ It replaces the `regiobalans.php` mu-plugin on zuidwestupdate.nl.
 
 The plugin adds a page under Tools → Regiobalans and a dashboard widget.
 
-The page lists the hoofdregio's with posts in a year or a month, each with its subregio's. It shows the number of posts, the share of the total and a top 10. Regions without posts in that period are left out. The CSV export has the same numbers, separated by semicolons and with a UTF-8 BOM, which is what Excel with Dutch settings expects.
+The page lists the hoofdregio's with posts in a year or a month, each with its subregio's. It shows the number of posts, their share of the total and a top 10. Regions without posts in that period are left out. The CSV export has the same numbers. It uses semicolons and a UTF-8 BOM for Excel with Dutch settings.
 
-The widget shows the current month and the top 5 hoofdregio's. Its link to the page only shows for users who can open the page.
+The widget shows the current month and the top 5 hoofdregio's. Only users who can open the page see the link to it.
 
 Editors and administrators can open the page (`edit_others_posts`). Every user who can see the dashboard sees the widget.
 
 ## How it counts
 
-The regions come from the hierarchical `regio` taxonomy, which the theme registers. Top-level terms are hoofdregio's, their children are subregio's.
+The regions come from the hierarchical `regio` taxonomy, which the theme registers. Top-level terms are hoofdregio's. Their direct children are subregio's. Terms below that level are not counted.
 
-A post counts when it is a published `post` with a post date in the chosen period. The date is in site time, so a post published just after midnight on the 1st counts in the new month.
+A post counts when it is a published `post` with a post date in the chosen period. The date is in site time. A post published just after midnight on the 1st counts in the new month.
 
-A hoofdregio's number is its own posts plus the posts of all its subregio's. A post in two regions counts in both, so the numbers can add up to more than the number of posts. The percentages are shares of that sum.
+A hoofdregio's number is its own posts plus the posts of its subregio's. A post in two regions counts in both, also when one is the hoofdregio of the other. So the numbers can add up to more than the number of posts. The percentages are shares of that sum.
 
-When the numbers cannot be loaded, the page and the widget say so and the cause goes to the PHP error log.
+When the numbers cannot be loaded, the page and the widget say so. The cause goes to the PHP error log.
 
 ## Requirements
 

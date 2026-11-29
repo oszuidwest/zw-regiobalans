@@ -19,12 +19,10 @@
 
 declare(strict_types=1);
 
-// Prevent direct access.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Load Composer autoloader.
 if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
 	require_once __DIR__ . '/vendor/autoload.php';
 } else {
@@ -32,7 +30,7 @@ if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
 		'admin_notices',
 		function () {
 			echo '<div class="error"><p>';
-			echo esc_html__( 'ZuidWest Regiobalans: Composer autoloader niet gevonden. Run "composer install" in de plugin directory.', 'zw-regiobalans' );
+			echo esc_html__( 'ZuidWest Regiobalans: de Composer-autoloader ontbreekt. Voer "composer install" uit in de pluginmap.', 'zw-regiobalans' );
 			echo '</p></div>';
 		}
 	);
