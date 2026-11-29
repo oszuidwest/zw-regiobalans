@@ -10,7 +10,7 @@
     "env:destroy": "wp-env destroy",
     "env:composer": "wp-env run cli --env-cwd=wp-content/plugins/zw-regiobalans composer install --no-interaction --prefer-dist",
     "test:php": "wp-env run cli --env-cwd=wp-content/plugins/zw-regiobalans vendor/bin/phpunit",
-    "pot": "wp-env run cli --env-cwd=wp-content/plugins/zw-regiobalans wp i18n make-pot . languages/zw-regiobalans.pot --include=src,zw-regiobalans.php"
+    "pot": "wp-env run cli --env-cwd=wp-content/plugins/zw-regiobalans wp i18n make-pot . languages/zw-regiobalans.pot --include=src,zw-regiobalans.php --headers='{\"Report-Msgid-Bugs-To\":\"https://github.com/oszuidwest/zw-regiobalans/issues\"}'"
   },
   "devDependencies": {
     "@wordpress/scripts": "^37.2.0",
