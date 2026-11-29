@@ -4,3 +4,4 @@
 /phpstan.neon.dist
 /phpunit.xml.dist
 /tests/
+/wp-cli.yml
