@@ -93,7 +93,9 @@ class Admin_Page {
 	 * @return array{year: int, month: int|null} Filter parameters.
 	 */
 	private function get_filter_params(): array {
-		$year  = isset( $_GET['year'] ) ? intval( $_GET['year'] ) : (int) wp_date( 'Y' );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only year filter
+		$year = isset( $_GET['year'] ) ? intval( $_GET['year'] ) : (int) wp_date( 'Y' );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only month filter
 		$month = isset( $_GET['month'] ) && '' !== $_GET['month'] ? intval( $_GET['month'] ) : null;
 
 		return [
@@ -105,7 +107,12 @@ class Admin_Page {
 	/**
 	 * Get processed statistics with filters applied.
 	 *
-	 * @return array{year: int, month: int|null, stats: array<int, array{term: \WP_Term, count: int, children: array<int, array{term: \WP_Term, count: int}>}>, total_posts: int} Processed stats data.
+	 * @return array{
+	 *     year: int,
+	 *     month: int|null,
+	 *     stats: array<int, array{term: \WP_Term, count: int, children: array<int, array{term: \WP_Term, count: int}>}>,
+	 *     total_posts: int
+	 * } Processed stats data.
 	 */
 	private function get_processed_stats(): array {
 		$filters     = $this->get_filter_params();

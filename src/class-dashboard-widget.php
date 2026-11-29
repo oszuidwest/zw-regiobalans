@@ -125,7 +125,8 @@ class Dashboard_Widget {
 		<div id="regiobalans-widget">
 			<div class="activity-block">
 				<p style="margin-bottom: 15px; font-size: 13px; color: #646970;">
-					<strong style="color: #2271b1; font-size: 24px; font-weight: 600; display: inline-block;"><?php echo esc_html( $this->stats_data->format_number( $total_posts ) ); ?></strong>
+					<strong style="color: #2271b1; font-size: 24px; font-weight: 600; display: inline-block;"
+						><?php echo esc_html( $this->stats_data->format_number( $total_posts ) ); ?></strong>
 					berichten in <?php echo esc_html( $month_name ); ?>
 				</p>
 
