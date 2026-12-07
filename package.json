@@ -13,8 +13,8 @@
     "pot": "wp-env run cli --env-cwd=wp-content/plugins/zw-regiobalans wp i18n make-pot . languages/zw-regiobalans.pot --include=src,zw-regiobalans.php"
   },
   "devDependencies": {
-    "@wordpress/scripts": "^37.2.0",
-    "@wordpress/env": "^12.1.0"
+    "@wordpress/scripts": "^37.3.0",
+    "@wordpress/env": "^12.3.0"
   },
   "overrides": {
     "katex": "^0.18.2",
