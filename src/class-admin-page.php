@@ -217,8 +217,8 @@ class Admin_Page {
 					<label for="filter-by-year" class="screen-reader-text">Filter op jaar</label>
 					<select name="year" id="filter-by-year">
 						<?php for ( $y = (int) wp_date( 'Y' ); $y >= 2020; $y-- ) : ?>
-							<option value="<?php echo esc_attr( (string) $y ); ?>" <?php selected( $current_year, $y ); ?>>
-								<?php echo esc_html( (string) $y ); ?>
+							<option value="<?php echo esc_attr( $y ); ?>" <?php selected( $current_year, $y ); ?>>
+								<?php echo esc_html( $y ); ?>
 							</option>
 						<?php endfor; ?>
 					</select>
@@ -243,7 +243,7 @@ class Admin_Page {
 						];
 						foreach ( $months as $num => $name ) :
 							?>
-							<option value="<?php echo esc_attr( (string) $num ); ?>" <?php selected( $current_month, $num ); ?>>
+							<option value="<?php echo esc_attr( $num ); ?>" <?php selected( $current_month, $num ); ?>>
 								<?php echo esc_html( $name ); ?>
 							</option>
 						<?php endforeach; ?>
@@ -285,12 +285,20 @@ class Admin_Page {
 								<ul>
 									<li class="post-count">
 										<a href="<?php echo esc_url( admin_url( 'edit.php' ) ); ?>">
+											<?php
+											// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core SVG, as in At a Glance.
+											echo wp_get_icon( 'core-admin/pin', [ 'size' => 20 ] );
+											?>
 											<?php echo esc_html( $this->stats_data->format_number( $total_posts ) ); ?> Berichten
 										</a>
 									</li>
 									<li class="page-count">
 										<a href="<?php echo esc_url( admin_url( 'edit-tags.php?taxonomy=regio' ) ); ?>">
-											<?php echo esc_html( (string) $region_count ); ?> Hoofdregio's
+											<?php
+											// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core SVG, as in At a Glance.
+											echo wp_get_icon( 'core-admin/page', [ 'size' => 20 ] );
+											?>
+											<?php echo esc_html( $region_count ); ?> Hoofdregio's
 										</a>
 									</li>
 								</ul>
@@ -355,7 +363,7 @@ class Admin_Page {
 				(<?php echo esc_html( $this->stats_data->format_percentage( $region['count'], $total_posts, false ) ); ?>%)
 			</span>
 			<div class="zw-progress-bar">
-				<div class="zw-progress-fill" style="width: <?php echo esc_attr( (string) $percentage ); ?>%"></div>
+				<div class="zw-progress-fill" style="width: <?php echo esc_attr( $percentage ); ?>%"></div>
 			</div>
 		</li>
 		<?php

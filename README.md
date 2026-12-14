@@ -26,7 +26,7 @@ When the numbers cannot be loaded, the page and the widget say so. The cause goe
 
 ## Requirements
 
-- WordPress 7.1 or higher
+- WordPress 7.2 or higher
 - PHP 8.4 or higher
 - A hierarchical `regio` taxonomy, registered by the theme
 
@@ -46,7 +46,7 @@ composer quality   # PHPCS and PHPStan
 
 npm ci
 npm run lint       # CSS
-npm run env:start  # WordPress 7.1.5 in wp-env
+npm run env:start  # WordPress 7.2 in wp-env
 npm run env:composer
 npm run test:php   # Integration tests
 npm run pot        # Regenerate languages/zw-regiobalans.pot
