@@ -16,7 +16,7 @@
 
     <!-- Versions -->
     <config name="testVersion" value="8.4-"/>
-    <config name="minimum_wp_version" value="7.1"/>
+    <config name="minimum_wp_version" value="7.2"/>
 
     <!-- Per-plugin -->
     <config name="text_domain" value="zw-regiobalans"/>

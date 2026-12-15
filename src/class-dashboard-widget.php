@@ -91,7 +91,7 @@ class Dashboard_Widget {
 				(<?php echo esc_html( $this->stats_data->format_percentage( $region['count'], $total_posts, false ) ); ?>%)
 			</span>
 			<div class="zw-progress-bar" style="height: 6px;">
-				<div class="zw-progress-fill" style="width: <?php echo esc_attr( (string) $percentage ); ?>%"></div>
+				<div class="zw-progress-fill" style="width: <?php echo esc_attr( $percentage ); ?>%"></div>
 			</div>
 		</li>
 		<?php
