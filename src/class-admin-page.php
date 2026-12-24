@@ -277,7 +277,7 @@ class Admin_Page {
 		?>
 		<div id="dashboard_right_now" class="postbox">
 			<div class="postbox-header">
-				<h2 class="hndle">In één oogopslag</h2>
+				<h2 class="hndle is-non-sortable">In één oogopslag</h2>
 			</div>
 			<div class="inside">
 				<div class="main">
@@ -318,16 +318,17 @@ class Admin_Page {
 	 * @param int                                                                                                    $total_posts Total posts.
 	 */
 	private function render_top_chart( array $stats, int $total_posts ): void {
-		$top_10    = array_slice( $stats, 0, 10, true );
-		$chart_max = ! empty( $top_10 ) ? reset( $top_10 )['count'] : 1;
+		$top_10 = array_slice( $stats, 0, 10, true );
 
 		if ( empty( $top_10 ) ) {
 			return;
 		}
+
+		$chart_max = reset( $top_10 )['count'];
 		?>
 		<div class="postbox">
 			<div class="postbox-header">
-				<h2 class="hndle">Top 10 regio's</h2>
+				<h2 class="hndle is-non-sortable">Top 10 regio's</h2>
 			</div>
 			<div class="inside">
 				<ul class="zw-region-list">
@@ -375,7 +376,7 @@ class Admin_Page {
 		?>
 		<div class="postbox">
 			<div class="postbox-header">
-				<h2 class="hndle">Alle regio's (met subregio's)</h2>
+				<h2 class="hndle is-non-sortable">Alle regio's (met subregio's)</h2>
 			</div>
 			<div class="inside">
 				<table class="widefat fixed striped">
