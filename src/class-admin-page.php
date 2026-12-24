@@ -188,11 +188,13 @@ class Admin_Page {
 
 			<?php $this->render_filters( $current_year, $current_month ); ?>
 
-			<?php $this->render_summary( $total_posts, count( $stats ), $period_label ); ?>
+			<div class="metabox-holder">
+				<?php $this->render_summary( $total_posts, count( $stats ), $period_label ); ?>
 
-			<?php $this->render_top_chart( $stats, $total_posts ); ?>
+				<?php $this->render_top_chart( $stats, $total_posts ); ?>
 
-			<?php $this->render_full_table( $stats, $total_posts ); ?>
+				<?php $this->render_full_table( $stats, $total_posts ); ?>
+			</div>
 		</div>
 		<?php
 	}
@@ -273,44 +275,36 @@ class Admin_Page {
 	 */
 	private function render_summary( int $total_posts, int $region_count, string $period_label ): void {
 		?>
-		<div id="dashboard-widgets-wrap">
-			<div id="dashboard-widgets" class="metabox-holder">
-				<div id="postbox-container-1" class="postbox-container">
-					<div id="normal-sortables" class="meta-box-sortables ui-sortable">
-						<div id="dashboard_right_now" class="postbox">
-							<div class="postbox-header">
-								<h2 class="hndle">In één oogopslag</h2>
-							</div>
-							<div class="inside">
-								<div class="main">
-									<ul>
-										<li class="post-count">
-											<a href="<?php echo esc_url( admin_url( 'edit.php' ) ); ?>">
-												<?php
-												// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core SVG, as in At a Glance.
-												echo wp_get_icon( 'core-admin/pin', [ 'size' => 20 ] );
-												?>
-												<?php echo esc_html( $this->stats_data->format_number( $total_posts ) ); ?> Berichten
-											</a>
-										</li>
-										<li class="page-count">
-											<a href="<?php echo esc_url( admin_url( 'edit-tags.php?taxonomy=regio' ) ); ?>">
-												<?php
-												// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core SVG, as in At a Glance.
-												echo wp_get_icon( 'core-admin/page', [ 'size' => 20 ] );
-												?>
-												<?php echo esc_html( $region_count ); ?> Hoofdregio's
-											</a>
-										</li>
-									</ul>
-									<p class="zw-period-info">
-										<span class="dashicons dashicons-calendar-alt" style="vertical-align: middle;"></span>
-										<?php echo esc_html( $period_label ); ?>
-									</p>
-								</div>
-							</div>
-						</div>
-					</div>
+		<div id="dashboard_right_now" class="postbox">
+			<div class="postbox-header">
+				<h2 class="hndle">In één oogopslag</h2>
+			</div>
+			<div class="inside">
+				<div class="main">
+					<ul>
+						<li class="post-count">
+							<a href="<?php echo esc_url( admin_url( 'edit.php' ) ); ?>">
+								<?php
+								// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core SVG, as in At a Glance.
+								echo wp_get_icon( 'core-admin/pin', [ 'size' => 20 ] );
+								?>
+								<?php echo esc_html( $this->stats_data->format_number( $total_posts ) ); ?> Berichten
+							</a>
+						</li>
+						<li class="page-count">
+							<a href="<?php echo esc_url( admin_url( 'edit-tags.php?taxonomy=regio' ) ); ?>">
+								<?php
+								// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core SVG, as in At a Glance.
+								echo wp_get_icon( 'core-admin/page', [ 'size' => 20 ] );
+								?>
+								<?php echo esc_html( $region_count ); ?> Hoofdregio's
+							</a>
+						</li>
+					</ul>
+					<p class="zw-period-info">
+						<span class="dashicons dashicons-calendar-alt" style="vertical-align: middle;"></span>
+						<?php echo esc_html( $period_label ); ?>
+					</p>
 				</div>
 			</div>
 		</div>
