@@ -96,12 +96,14 @@ class Csv_Exporter {
 	/**
 	 * Write one row in the format Excel expects: semicolons, and no escape character (PHP 8.4 deprecates the default).
 	 *
-	 * @param resource                    $output File handle.
-	 * @param array<int, string|int|null> $fields Row fields.
+	 * @param resource               $output File handle.
+	 * @param array<int, string|int> $fields Row fields.
 	 *
 	 * @return void
 	 */
 	private function put_row( $output, array $fields ): void {
+		// Excel can run text that starts with one of these characters as a formula.
+		$fields = preg_replace( '/^[=+@-]/', "'$0", $fields );
 		fputcsv( $output, $fields, ';', '"', '' );
 	}
 }
