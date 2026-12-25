@@ -5,6 +5,12 @@
  * @package ZW\Regiobalans
  */
 
+/* Filter bar - Space between the rows when the controls wrap */
+.zw-regiobalans-stats .tablenav select,
+.zw-regiobalans-stats #post-query-submit {
+	margin-bottom: 5px;
+}
+
 /* At a Glance widget customization */
 .zw-period-info {
 	margin: 15px 12px 0;

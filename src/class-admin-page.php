@@ -214,7 +214,7 @@ class Admin_Page {
 		<form method="get">
 			<input type="hidden" name="page" value="zw-regiobalans-stats">
 
-			<div class="tablenav top">
+			<div class="tablenav">
 				<div class="alignleft actions">
 					<label for="filter-by-year" class="screen-reader-text">Filter op jaar</label>
 					<select name="year" id="filter-by-year">
